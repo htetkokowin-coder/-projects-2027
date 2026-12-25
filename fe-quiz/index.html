@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FE 科目A クイズ | 基本情報技術者試験 対策アプリ</title>
+<meta name="description" content="基本情報技術者試験（FE）科目Aの対策クイズアプリ。30問のオリジナル問題、分野別練習、間違えた問題の復習機能付き。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <header>
+    <h1>📝 FE 科目A クイズ</h1>
+    <p class="sub">基本情報技術者試験 対策アプリ（オリジナル問題 30問）</p>
+  </header>
+
+  <section id="screen-home" class="card">
+    <p id="best" class="best"></p>
+    <div class="menu">
+      <button id="btn-10" class="primary">▶ ランダム10問に挑戦</button>
+      <button id="btn-all">全30問に挑戦</button>
+      <button id="btn-review">🔁 間違えた問題を復習（<span id="wrong-count">0</span>問）</button>
+    </div>
+    <h2>分野別に練習</h2>
+    <div id="cat-list" class="chips"></div>
+    <p class="hint">キーボードの 1〜4 キーでも解答できます。間違えた問題は自動で復習リストに保存されます。</p>
+  </section>
+
+  <section id="screen-quiz" class="card" hidden>
+    <div class="quiz-head">
+      <span id="progress-label"></span>
+      <span class="timer">⏱ <span id="timer">0:00</span></span>
+      <button id="btn-quit" class="ghost">やめる</button>
+    </div>
+    <div class="progress"><div id="progress-bar"></div></div>
+    <p class="cat"><span id="q-cat" class="badge"></span></p>
+    <h2 id="q-text" class="q-text"></h2>
+    <div id="choices" class="choices"></div>
+    <div id="feedback" class="feedback" hidden></div>
+    <button id="btn-next" class="primary" hidden>次の問題へ →</button>
+  </section>
+
+  <section id="screen-result" class="card" hidden>
+    <h2>結果</h2>
+    <p id="score" class="score"></p>
+    <p id="score-msg" class="score-msg"></p>
+    <p id="score-time" class="hint"></p>
+    <h3>分野別の成績</h3>
+    <div id="cat-stats"></div>
+    <button id="btn-home" class="primary">トップに戻る</button>
+  </section>
+
+  <footer>
+    <p>作者: HTET KO KO WIN（読売理工医療福祉専門学校 ITエンジニア学科・2027年3月卒業予定）</p>
+    <p><a href="../">← Projects 2027 一覧に戻る</a></p>
+  </footer>
+</main>
+<script src="questions.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
